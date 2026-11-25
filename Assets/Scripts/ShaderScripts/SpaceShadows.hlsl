@@ -70,6 +70,13 @@ void CalculateMultiLightSpaceShading_float(
             float softness = _OccluderSoftness[o];
             
             float3 v = occluderCenter - Position_World;
+            
+            //Self-occlusion check
+            if (length(v) <= radius * 1.02)
+            {
+                continue;
+            }
+            
             float projection = dot(v, lightDir);
             
             if (projection > 0.0 && projection < distanceToLight)

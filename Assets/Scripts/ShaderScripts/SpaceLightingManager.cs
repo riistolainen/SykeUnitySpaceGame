@@ -28,6 +28,23 @@ public class SpaceLightingManager : MonoBehaviour
         }
         _instance = this;
         RefreshSceneLists();
+
+        EnableEmissionOnLitMaterials();
+    }
+
+    [Header("Lit Materials (Ensures Emission stays active in URP)")]
+    public List<Material> litSpaceMaterials = new List<Material>();
+
+    private void EnableEmissionOnLitMaterials()
+    {
+        foreach (var mat in litSpaceMaterials)
+        {
+            if (mat != null)
+            {
+                mat.EnableKeyword("_EMISSION");
+                mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
+        }
     }
 
     private void RefreshSceneLists()
@@ -68,6 +85,8 @@ public class SpaceLightingManager : MonoBehaviour
 
     private void LateUpdate()
     {
+        EnableEmissionOnLitMaterials();
+
         UpdateShaderBuffers();
     }
 
