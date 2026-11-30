@@ -16,10 +16,20 @@ float _LightCount;
 void CalculateMultiLightSpaceShading_float(
     float3 Position_World,
     float3 Normal_World,
+    float StarAttenuation,
     out float3 FinalLightContribution)
 {
+    //Unity inserts the SHADERGRAPH_PREVIEW runtime when using shader editor so no #ifndef but #ifdef
+#ifdef SHADERGRAPH_PREVIEW
+    // Fast, single-light preview approximation so PreviewImporter never crashes
+    float3 previewDir = normalize(float3(0.5, 0.5, -0.5));
+    float NdotL = dot(normalize(Normal_World), previewDir);
+    FinalLightContribution = float3(1.0, 1.0, 1.0) * smoothstep(-0.05, 0.15, NdotL);
+    return;
+#endif
+    
     // Start with zero accumulated light
-    float3 accumulatedLight = float3(0.0, 0.0, 0.0);
+    float3 accumulatedLight = float3(0.005, 0.005, 0.005);
     float3 normal = normalize(Normal_World);
     
     int totalLights = min(16, (int) _LightCount);
@@ -51,7 +61,7 @@ void CalculateMultiLightSpaceShading_float(
         
         // --- 2. Distance Attenuation ---
         float attenuation = 1.0 / max(1.0, distanceToLight * distanceToLight);
-        float rangeFade = smoothstep(starRange, starRange * 0.8, distanceToLight);
+        float rangeFade = smoothstep(starRange, starRange * StarAttenuation, distanceToLight);
         attenuation *= rangeFade * starIntensity;
         
         if (attenuation <= 0.001)
