@@ -1,6 +1,10 @@
 #ifndef CUSTOM_SPACE_SHADOWS_INCLUDED
 #define CUSTOM_SPACE_SHADOWS_INCLUDED
 
+//Shader cache warm-up for older DX11 drivers to not have a worker crash
+#define MAX_LIGTS 16
+#define MAX_OCCLUDERS 16
+
 // --- Global Memory Buffers (Passed via C# script) ---
 // Support for up to 16 shadow-casting occluders
 float4 _OccluderPositions[16];
@@ -16,6 +20,7 @@ float _LightCount;
 void CalculateMultiLightSpaceShading_float(
     float3 Position_World,
     float3 Normal_World,
+    float Initial_Light,
     float StarAttenuation,
     out float3 FinalLightContribution)
 {
@@ -29,11 +34,11 @@ void CalculateMultiLightSpaceShading_float(
 #endif
     
     // Start with zero accumulated light
-    float3 accumulatedLight = float3(0.005, 0.005, 0.005);
+    float3 accumulatedLight = float3(Initial_Light, Initial_Light, Initial_Light);
     float3 normal = normalize(Normal_World);
     
-    int totalLights = min(16, (int) _LightCount);
-    int totalOccluders = min(16, (int) _OccluderCount);
+    int totalLights = min(MAX_LIGTS, (int) _LightCount);
+    int totalOccluders = min(MAX_OCCLUDERS, (int) _OccluderCount);
     
     // LOOP 1: Process every light source individually
     [loop]
