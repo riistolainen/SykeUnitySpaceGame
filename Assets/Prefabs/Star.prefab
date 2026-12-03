@@ -526,7 +526,6 @@ GameObject:
   - component: {fileID: 8758098763094327310}
   - component: {fileID: 5750796988482239350}
   - component: {fileID: 7923760436986730729}
-  - component: {fileID: 1663402865784849084}
   m_Layer: 3
   m_Name: Star
   m_TagString: GravityBody
@@ -712,21 +711,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1663402865784849084
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7573400223475304551}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18cc61c44f63da245ac28b7c5b7a533d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MyScripts::SpaceStarLight
-  starColor: {r: 1024, g: 1024, b: 1024, a: 1}
-  intensity: 4500000
-  lightRange: 1000000
 --- !u!1 &8273689314420270901
 GameObject:
   m_ObjectHideFlags: 0
