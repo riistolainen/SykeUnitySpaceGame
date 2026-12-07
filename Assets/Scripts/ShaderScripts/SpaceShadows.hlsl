@@ -7,14 +7,14 @@
 
 // --- Global Memory Buffers (Passed via C# script) ---
 // Support for up to 16 shadow-casting occluders
-float4 _OccluderPositions[16];
-float _OccluderRadii[16];
-float _OccluderSoftness[16];
+float4 _OccluderPositions[MAX_OCCLUDERS];
+float _OccluderRadii[MAX_OCCLUDERS];
+float _OccluderSoftness[MAX_OCCLUDERS];
 float _OccluderCount;
 
 // Support for up to 16 separate light/star sources
-float4 _StarPositions[16]; // xyz = Position, w = Range/Radius of influence
-float4 _StarColors[16]; // rgb = Color, a = Base Intensity
+float4 _StarPositions[MAX_LIGHTS]; // xyz = Position, w = Range/Radius of influence
+float4 _StarColors[MAX_LIGHTS]; // rgb = Color, a = Base Intensity
 float _LightCount;
 
 void CalculateMultiLightSpaceShading_float(
@@ -32,7 +32,6 @@ void CalculateMultiLightSpaceShading_float(
     FinalLightContribution = float3(1.0, 1.0, 1.0) * smoothstep(-0.05, 0.15, NdotL);
     return;
 #endif
-    
     // Start with zero accumulated light
     float3 accumulatedLight = float3(Initial_Light, Initial_Light, Initial_Light);
     float3 normal = normalize(Normal_World);
