@@ -1,9 +1,12 @@
+//TODO: Moonglint on Earth - ie. atmosphere reflections
+//TODO: blueish halo on Earth - ie. Halo that hilights in blue, but slight so when viewed top down does not color whole planet
+
 #ifndef CUSTOM_SPACE_SHADOWS_INCLUDED
 #define CUSTOM_SPACE_SHADOWS_INCLUDED
 
 //Shader cache warm-up for older DX11 drivers to not have a worker crash
-#define MAX_LIGHTS 16
-#define MAX_OCCLUDERS 16
+#define MAX_LIGHTS 6
+#define MAX_OCCLUDERS 6
 
 // --- Global Memory Buffers (Passed via C# script) ---
 // Support for up to 16 shadow-casting occluders
@@ -22,6 +25,8 @@ void CalculateMultiLightSpaceShading_float(
     float3 Normal_World,
     float Initial_Light,
     float StarAttenuation,
+    float SelfShadowRange,
+    float SelfShadowCutOff,
     out float3 FinalLightContribution)
 {
     //Unity inserts the SHADERGRAPH_PREVIEW runtime when using shader editor so no #ifndef but #ifdef
@@ -29,7 +34,7 @@ void CalculateMultiLightSpaceShading_float(
     // Fast, single-light preview approximation so PreviewImporter never crashes
     float3 previewDir = normalize(float3(0.5, 0.5, -0.5));
     float NdotL = dot(normalize(Normal_World), previewDir);
-    FinalLightContribution = float3(1.0, 1.0, 1.0) * smoothstep(-0.05, 0.15, NdotL);
+    FinalLightContribution = float3(1.0, 1.0, 1.0) * smoothstep(SelfShadowRange, 0.15, NdotL);
     return;
 #endif
     // Start with zero accumulated light
@@ -56,9 +61,9 @@ void CalculateMultiLightSpaceShading_float(
         // --- 1. Per-Light Self-Shadowing (Diffuse Terminator) ---
         // Smoothstep gives a soft planetary terminator edge instead of a harsh razor line
         float NdotL = dot(normal, lightDir);
-        float selfShadow = smoothstep(-0.05, 0.15, NdotL);
+        float selfShadow = smoothstep(SelfShadowRange, 0.15, NdotL); //Adjusted to allow user manipulate range of self-shadow toward the backside from the light source
         
-        if (selfShadow <= 0.001)
+        if (selfShadow <= SelfShadowCutOff)
         {
             continue;
         }

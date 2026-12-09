@@ -49,9 +49,6 @@
             "m_Id": "41160b1faebf435bb2046ffa6bdf4a4c"
         },
         {
-            "m_Id": "8d5dfd79256c4981b7e55db8a16cd330"
-        },
-        {
             "m_Id": "9a441f63bb2848c3be4a21adb30b7dda"
         },
         {
@@ -65,9 +62,6 @@
         },
         {
             "m_Id": "9cfbff705b8f439ea5095b8706f0554d"
-        },
-        {
-            "m_Id": "dadfb9ab69c240b39a3edbdba5f76315"
         },
         {
             "m_Id": "93520dfe432c424a80e80f858eb4674b"
@@ -321,9 +315,6 @@
                 "m_Id": "25ebe75dfdb247a5b18be237156412ff"
             },
             {
-                "m_Id": "8d5dfd79256c4981b7e55db8a16cd330"
-            },
-            {
                 "m_Id": "9a441f63bb2848c3be4a21adb30b7dda"
             },
             {
@@ -337,9 +328,6 @@
             },
             {
                 "m_Id": "9cfbff705b8f439ea5095b8706f0554d"
-            },
-            {
-                "m_Id": "dadfb9ab69c240b39a3edbdba5f76315"
             }
         ]
     },
@@ -446,24 +434,6 @@
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDLitSubTarget",
     "m_ObjectId": "09080110e90e46e5acdcf3f771cdc246"
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "0bb0c1d9c47f498b97f82cab5e825bc7",
-    "m_Id": 0,
-    "m_DisplayName": "Alpha Clip Threshold",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "AlphaClipThreshold",
-    "m_StageCapability": 2,
-    "m_CustomBinding": "",
-    "m_Value": 0.5,
-    "m_DefaultValue": 0.5,
-    "m_Labels": [],
-    "m_LiteralMode": false
 }
 
 {
@@ -629,10 +599,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -685.0001831054688,
+            "x": -656.0,
             "y": 1145.0,
-            "width": 208.00009155273438,
-            "height": 125.0001220703125
+            "width": 208.0,
+            "height": 124.9998779296875
         }
     },
     "m_Slots": [
@@ -965,24 +935,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "3ebfbabd8e78416e9b9f21e2e71e59c9",
-    "m_Id": 0,
-    "m_DisplayName": "Metallic",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "Metallic",
-    "m_StageCapability": 2,
-    "m_CustomBinding": "",
-    "m_Value": 0.0,
-    "m_DefaultValue": 0.0,
-    "m_Labels": [],
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.NormalVectorNode",
     "m_ObjectId": "3f9568317d624590afd76d94cd355d77",
     "m_Group": {
@@ -1081,10 +1033,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -204.00015258789063,
-            "y": 1111.0,
-            "width": 208.00015258789063,
-            "height": 302.0001220703125
+            "x": -175.00006103515625,
+            "y": 1110.9998779296875,
+            "width": 208.00006103515625,
+            "height": 302.0
         }
     },
     "m_Slots": [
@@ -1808,40 +1760,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
-    "m_ObjectId": "8d5dfd79256c4981b7e55db8a16cd330",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "SurfaceDescription.AlphaClipThreshold",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "0bb0c1d9c47f498b97f82cab5e825bc7"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SerializedDescriptor": "SurfaceDescription.AlphaClipThreshold"
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.MultiplyNode",
     "m_ObjectId": "93520dfe432c424a80e80f858eb4674b",
     "m_Group": {
@@ -1852,10 +1770,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -449.00006103515625,
-            "y": 1111.0,
-            "width": 207.99998474121094,
-            "height": 302.0001220703125
+            "x": -420.0,
+            "y": 1110.9998779296875,
+            "width": 207.99996948242188,
+            "height": 302.0
         }
     },
     "m_Slots": [
@@ -1988,10 +1906,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -597.0001220703125,
-            "y": 1111.0,
-            "width": 120.00003051757813,
-            "height": 34.0
+            "x": -568.0,
+            "y": 1110.9998779296875,
+            "width": 120.0,
+            "height": 34.0001220703125
         }
     },
     "m_Slots": [
@@ -2375,7 +2293,7 @@
     "m_ActiveSubTarget": {
         "m_Id": "4b27d62cdab14d2d9d4a6c0d5baf7959"
     },
-    "m_AllowMaterialOverride": true,
+    "m_AllowMaterialOverride": false,
     "m_SurfaceType": 1,
     "m_ZTestMode": 4,
     "m_ZWriteControl": 0,
@@ -2498,40 +2416,6 @@
         "w": 0.0
     },
     "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
-    "m_ObjectId": "dadfb9ab69c240b39a3edbdba5f76315",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "SurfaceDescription.Metallic",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "3ebfbabd8e78416e9b9f21e2e71e59c9"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SerializedDescriptor": "SurfaceDescription.Metallic"
 }
 
 {

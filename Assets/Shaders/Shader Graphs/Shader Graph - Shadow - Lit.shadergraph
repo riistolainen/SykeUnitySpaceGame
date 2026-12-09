@@ -479,8 +479,12 @@
         -1536368030,
         -38563043
     ],
-    "m_Dropdowns": [],
-    "m_DropdownSelectedEntries": []
+    "m_Dropdowns": [
+        "_Dropdown"
+    ],
+    "m_DropdownSelectedEntries": [
+        "Texture"
+    ]
 }
 
 {

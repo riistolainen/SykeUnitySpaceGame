@@ -25,6 +25,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _DROPDOWNENUM_TEXTURE
   - _RECEIVE_SHADOWS_OFF
   m_InvalidKeywords:
   - _EMISSION
@@ -123,6 +124,7 @@ Material:
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.025
+    - _DROPDOWNENUM: 0
     - _Darkness_Intensity: 0.2
     - _Darkness_NightTexture: 0.5
     - _DetailAlbedoMapScale: 1
@@ -136,7 +138,7 @@ Material:
     - _InitialLight: 0.01
     - _Initial_Light: 0
     - _Intensity_NightTexture: 0.027
-    - _Light_Attenuation: 0.8
+    - _Light_Attenuation: 0.25
     - _Metallic: 0
     - _NightSide: 1
     - _Nightside: 0
@@ -147,6 +149,8 @@ Material:
     - _ReceiveShadows: 0
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _SelfShadowCutOff: 0.001
+    - _SelfShadowRange: -0.05
     - _ShadeColor: 0.881
     - _Shadow_Scale: 0.01
     - _Smoothness: 0.5
