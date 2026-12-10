@@ -5,8 +5,8 @@
 #define CUSTOM_SPACE_SHADOWS_INCLUDED
 
 //Shader cache warm-up for older DX11 drivers to not have a worker crash
-#define MAX_LIGHTS 6
-#define MAX_OCCLUDERS 6
+#define MAX_LIGHTS 16
+#define MAX_OCCLUDERS 16
 
 // --- Global Memory Buffers (Passed via C# script) ---
 // Support for up to 16 shadow-casting occluders
